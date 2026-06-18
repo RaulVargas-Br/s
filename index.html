@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Guia Digital</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app-container">
+    <header class="hero">
+        <div class="header-top">
+            <div>
+                <p class="badge">Guia de Segurança Digital</p>
+                <h1>Proteja sua vida online</h1>
+                <p class="subtitulo">Informações rápidas, úteis e fáceis de acessar.</p>
+            </div>
+            <button id="toggleTheme" class="icon-button" aria-label="Alternar tema">🌙</button>
+        </div>
+
+        <div class="hero-actions">
+            <button id="fontMinus" class="mini-btn">A-</button>
+            <button id="fontPlus" class="mini-btn">A+</button>
+            <button id="readAloud" class="mini-btn">🔊 Ler</button>
+        </div>
+
+        <div class="time-card">
+            <span>🕒 Hora atual</span>
+            <strong id="currentTime">--:--:--</strong>
+        </div>
+    </header>
+
+    <nav class="top-nav">
+        <button class="nav-btn" data-scroll="searchSection">Buscar</button>
+        <button class="nav-btn" data-scroll="tipsSection">Dicas</button>
+        <button class="nav-btn" data-scroll="faqSection">FAQ</button>
+        <button class="nav-btn" id="openMenu">Menu</button>
+    </nav>
+
+    <section class="secao" id="searchSection">
+        <h2>🔎 Busca rápida</h2>
+        <input id="searchInput" type="text" placeholder="Digite para filtrar os temas..." aria-label="Buscar conteúdo">
+    </section>
+
+    <section class="secao stats-card">
+        <h2>📊 Painel rápido</h2>
+        <div class="stats-grid">
+            <div><strong id="visitCount">0</strong><span>Visitas</span></div>
+            <div><strong id="savedCount">0</strong><span>Salvos</span></div>
+            <div><strong id="favoriteCount">0</strong><span>Favoritos</span></div>
+        </div>
+    </section>
+
+    <section class="secao status-card" aria-live="polite">
+        <h2>🌐 Status do app</h2>
+        <p id="connectionStatus" class="connection-status">Verificando conexão...</p>
+    </section>
+
+    <section class="secao" id="tipsSection" data-tags="senhas proteção conta login">
+        <div class="section-head">
+            <h2>🛡️ Proteção de Senhas</h2>
+            <button class="fav-btn" data-favorite="Proteção de Senhas">☆</button>
+        </div>
+        <p>Use senhas diferentes para cada site e ative a verificação em duas etapas sempre que possível.</p>
+        <ul class="lista">
+            <li>Crie senhas longas e únicas.</li>
+            <li>Evite datas de nascimento e nomes de familiares.</li>
+            <li>Use gerenciador de senhas, se possível.</li>
+        </ul>
+        <button class="botao-acao" data-copy="Use senhas diferentes para cada site e ative a verificação em duas etapas.">Copiar dica</button>
+    </section>
+
+    <section class="secao" data-tags="golpes phishing whatsapp mensagens bancos">
+        <div class="section-head">
+            <h2>⚠️ Golpes Comuns</h2>
+            <button class="fav-btn" data-favorite="Golpes Comuns">☆</button>
+        </div>
+        <p>Fique atento a mensagens de "bônus", "prêmios" ou pedidos urgentes por WhatsApp.</p>
+        <div class="alerta">
+            <strong>Lembrete:</strong> Bancos nunca pedem senha ou código por telefone.
+        </div>
+        <button class="botao-acao" data-copy="Nunca compartilhe senhas ou códigos de verificação.">Copiar dica</button>
+    </section>
+
+    <section class="secao" data-tags="ajuda suporte familia emergencia contato">
+        <div class="section-head">
+            <h2>📞 Preciso de Ajuda</h2>
+            <button class="fav-btn" data-favorite="Preciso de Ajuda">☆</button>
+        </div>
+        <button class="botao-acao" onclick="alert('Ligue para o número de suporte da família: (XX) 99999-9999')">
+            Ligar para Familiar
+        </button>
+        <a class="link-acao" href="tel:11999999999">Ligar agora</a>
+    </section>
+
+    <section class="secao" data-tags="checklist segurança dicas hábitos">
+        <div class="section-head">
+            <h2>✅ Checklist diário</h2>
+            <button class="fav-btn" data-favorite="Checklist diário">☆</button>
+        </div>
+        <div class="checklist">
+            <label><input type="checkbox"> Verifiquei mensagens suspeitas</label>
+            <label><input type="checkbox"> Confirmei sites antes de entrar</label>
+            <label><input type="checkbox"> Não compartilhei códigos</label>
+        </div>
+        <button id="saveChecklist" class="botao-secundario">Salvar progresso</button>
+    </section>
+
+    <section class="secao" data-tags="contatos favoritos emergência família">
+        <div class="section-head">
+            <h2>⭐ Contatos rápidos</h2>
+            <button class="fav-btn" data-favorite="Contatos rápidos">☆</button>
+        </div>
+        <div class="contact-grid">
+            <button class="contact-card" data-call="11999999999">Família</button>
+            <button class="contact-card" data-call="190">Polícia</button>
+            <button class="contact-card" data-call="192">SAMU</button>
+        </div>
+    </section>
+
+    <section class="secao" data-tags="notas lembretes lembrete tarefas">
+        <div class="section-head">
+            <h2>📝 Notas rápidas</h2>
+            <button class="fav-btn" data-favorite="Notas rápidas">☆</button>
+        </div>
+        <textarea id="notes" rows="4" placeholder="Escreva lembretes importantes..."></textarea>
+        <button id="saveNotes" class="botao-secundario">Salvar notas</button>
+    </section>
+
+    <section class="secao" id="faqSection">
+        <h2>❓ FAQ</h2>
+        <details>
+            <summary>Como salvar meus dados?</summary>
+            <p>Use os botões de salvar para manter notas e checklist no navegador.</p>
+        </details>
+        <details>
+            <summary>Como ativar o modo escuro?</summary>
+            <p>Toque no botão do tema no topo do site.</p>
+        </details>
+        <details>
+            <summary>Como aumentar a fonte?</summary>
+            <p>Use os botões A- e A+ no topo.</p>
+        </details>
+    </section>
+
+    <section class="secao">
+        <h2>🎯 Favoritos salvos</h2>
+        <div id="favoritesList" class="favorites-list"></div>
+    </section>
+
+    <button id="backToTop" class="back-to-top">↑</button>
+
+    <p class="footer-info">Aplicativo desenvolvido para sua segurança e tranquilidade.</p>
+</div>
+
+<div id="overlay" class="overlay hidden"></div>
+<div id="menuModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+        <h3>Menu rápido</h3>
+        <button class="modal-link" data-scroll="searchSection">Ir para busca</button>
+        <button class="modal-link" data-scroll="tipsSection">Ir para dicas</button>
+        <button class="modal-link" data-scroll="faqSection">Ir para FAQ</button>
+        <button id="closeMenu" class="botao-secundario">Fechar</button>
+    </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
